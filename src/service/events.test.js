@@ -4,6 +4,7 @@ import { ValidationError } from 'joi'
 
 import { deleteEventMessage } from '~/src/messaging/event.js'
 import {
+  PUBLIC_RETRIEVAL_ID,
   buildFormAdapterSubmissionMessageData,
   buildFormAdapterSubmissionMessageMetaSerialised,
   buildFormAdapterSubmissionMessageMetaStub,
@@ -54,6 +55,7 @@ describe('events', () => {
     notificationEmail: 'info@example.com'
   }
   const formAdapterSubmission = {
+    publicRetrievalId: PUBLIC_RETRIEVAL_ID,
     meta: buildFormAdapterSubmissionMessageMetaSerialised({
       ...formSubmissionMetaBase,
       schemaVersion: 1,
@@ -106,7 +108,8 @@ describe('events', () => {
           ...formSubmissionMetaBase,
           schemaVersion: FormAdapterSubmissionSchemaVersion.V1,
           timestamp: new Date('2025-08-22T18:15:10.785Z')
-        }
+        },
+        publicRetrievalId: PUBLIC_RETRIEVAL_ID
       })
       expect(mapFormAdapterSubmissionEvent(auditEventMessage)).toEqual({
         ...expectedEvent,
@@ -148,7 +151,8 @@ describe('events', () => {
           formId: undefined
         }),
         data: buildFormAdapterSubmissionMessageData(),
-        result: buildFormAdapterSubmissionMessageResult()
+        result: buildFormAdapterSubmissionMessageResult(),
+        publicRetrievalId: PUBLIC_RETRIEVAL_ID
       })
 
       expect(() => mapFormAdapterSubmissionEvent(auditEventMessage)).toThrow(
@@ -187,7 +191,8 @@ describe('events', () => {
         meta: buildFormAdapterSubmissionMessageMetaStub(formSubmissionMetaBase),
         recordCreatedAt: expect.any(Date),
         messageId: messageId1,
-        result: buildFormAdapterSubmissionMessageResult()
+        result: buildFormAdapterSubmissionMessageResult(),
+        publicRetrievalId: PUBLIC_RETRIEVAL_ID
       }
       const expectedMapped2 = {
         ...buildFormAdapterSubmissionMessagePayloadStub(),
