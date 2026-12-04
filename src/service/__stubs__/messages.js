@@ -1,6 +1,7 @@
 /** @type {FormAdapterSubmissionMessage} */
 export const messageForSharepointTest = {
   messageId: '547fff05-481f-43f5-85b7-7b994d636c01',
+  publicRetrievalId: '606d567d-ee05-4a7a-8c49-d5c54fb00112',
   meta: {
     schemaVersion: 1,
     timestamp: new Date('2026-01-06T13:05:51.322Z'),

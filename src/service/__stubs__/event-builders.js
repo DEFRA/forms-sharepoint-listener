@@ -16,6 +16,7 @@ import { FormStatus } from '@defra/forms-model'
  *   meta: FormAdapterSubmissionMessageMetaSerialised
  *   data: FormAdapterSubmissionMessageData
  *   result: FormAdapterSubmissionMessageResult
+ *   publicRetrievalId: string
  * }} FormAdapterSubmissionMessagePayloadSerialised
  */
 
@@ -117,6 +118,8 @@ export function buildFormAdapterSubmissionMessageResult(
   }
 }
 
+export const PUBLIC_RETRIEVAL_ID = '606d567d-ee05-4a7a-8c49-d5c54fb00112'
+
 /**
  * Builds a Form Submission Event Message stub
  * @param {Partial<FormAdapterSubmissionMessagePayload>} partialFormAdapterSubmissionMessagePayload
@@ -126,6 +129,9 @@ export function buildFormAdapterSubmissionMessagePayloadStub(
   partialFormAdapterSubmissionMessagePayload = {}
 ) {
   return {
+    publicRetrievalId:
+      partialFormAdapterSubmissionMessagePayload.publicRetrievalId ??
+      PUBLIC_RETRIEVAL_ID,
     meta: buildFormAdapterSubmissionMessageMetaStub(),
     data: buildFormAdapterSubmissionMessageData(),
     result: buildFormAdapterSubmissionMessageResult(),
@@ -142,6 +148,9 @@ export function buildFormAdapterSubmissionMessagePayloadSerialisedStub(
   partialFormAdapterSubmissionMessagePayload = {}
 ) {
   return {
+    publicRetrievalId:
+      partialFormAdapterSubmissionMessagePayload.publicRetrievalId ??
+      PUBLIC_RETRIEVAL_ID,
     meta: buildFormAdapterSubmissionMessageMetaSerialised(),
     data: buildFormAdapterSubmissionMessageData(),
     result: buildFormAdapterSubmissionMessageResult(),
